@@ -78,6 +78,9 @@ exclude:
   - ai/README.md
   - ai/context.md
   - files/JMP.pdf
+  - files/Tong_Wang_Zhang_Higher_Education_Expansion.pdf
+  - files/digital-regulation-market-responses-chinese-mobile-apps.pdf
+  - files/gaming-caps-fixed-cost-circumvention.pdf
   - files/bibtex1.bib
   - markdown_generator
   - scripts
@@ -116,14 +119,6 @@ kramdown:
   toc_levels: 1..6
 
 defaults:
-  - scope:
-      path: "files/digital-regulation-market-responses-chinese-mobile-apps.pdf"
-    values:
-      sitemap: false
-  - scope:
-      path: "files/gaming-caps-fixed-cost-circumvention.pdf"
-    values:
-      sitemap: false
   - scope:
       path: ""
       type: pages

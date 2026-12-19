@@ -23,7 +23,7 @@ orcid_url: https://orcid.org/0009-0001-0016-0421
 google_scholar: https://scholar.google.com/citations?user=fQDiJ1QAAAAJ
 github: https://github.com/zhejianw
 cv_pdf: /files/Zhejian_Wang_CV.pdf
-cv_pdf_as_of: October 8, 2026
+cv_pdf_as_of: December 18, 2026
 umbrella_field: Applied Microeconomics
 primary_fields:
 - Development Economics
@@ -132,4 +132,4 @@ homepage_research_interests:
 - Education and Human Capital
 - Digital Regulation and Platforms
 - Household Economics
-cv_pdf_sha256: 7374f5b92eb52a585b93be000058b02b44660fc431f57cbb9855f4d759092aab
+cv_pdf_sha256: 35a623450f11bdb514fd6380ab933492c31a550db850bb3f6e9ccfe3af3acf58
