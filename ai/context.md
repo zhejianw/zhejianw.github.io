@@ -1,12 +1,12 @@
 <!-- visibility: unlisted-public -->
 <!-- status: current -->
-<!-- last_updated: 2026-10-08 -->
+<!-- last_updated: 2026-12-18 -->
 
 # Zhejian Wang - Public AI Context
 
-**Last updated:** 2026-10-08
+**Last updated:** 2026-12-18
 
-Zhejian Wang is a Postdoctoral Fellow at the National School of Development, Peking University. Ph.D. in Economics, University of Delaware, conferred August 18, 2026.
+Zhejian Wang is a Boya Postdoctoral Fellow at the National School of Development, Peking University. Ph.D. in Economics, University of Delaware, conferred August 18, 2026.
 
 ## Research profile
 

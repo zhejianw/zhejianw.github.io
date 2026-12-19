@@ -1,9 +1,11 @@
-"""Regression checks for the optional research direction in public AI exports."""
+"""Regression checks for the public profile and its generated exports."""
 
 import copy
 import json
 import unittest
 from unittest.mock import patch
+
+import yaml
 
 import render_public_ai as renderer
 
@@ -21,6 +23,30 @@ class PublicAIExportTests(unittest.TestCase):
                 patch("sys.argv", ["render_public_ai.py"]):
             renderer.main()
         return outputs
+
+    def test_current_title_matches_both_site_versions(self):
+        person = renderer.load_yaml("_data/person.yml")
+        config = renderer.load_yaml("_config.yml")
+        title = person["title"]
+        self.assertEqual(person["appointments"][0]["title"], title)
+        for text in (
+            person["short_bio"], person["sidebar_bio"], person["about_paragraphs"][0],
+            config["description"], config["og_description"], config["author"]["bio"],
+        ):
+            self.assertIn(title, text)
+        for page in (
+            "_pages/about.md", "_pages/modern-home.md", "classic/index.md",
+            "_pages/cv.md", "classic/cv/index.md",
+        ):
+            with self.subTest(page=page):
+                source = (renderer.ROOT / page).read_text(encoding="utf-8")
+                front_matter = yaml.safe_load(source.split("---", 2)[1])
+                self.assertIn(title, front_matter["excerpt"])
+        outputs = self.render(person)
+        self.assertEqual(json.loads(outputs["ai/context.json"])["identity"]["title"], title)
+        self.assertEqual(json.loads(outputs["ai/profile.json"])["person"]["academic_status"]["title"], title)
+        for path in ("ai/context.txt", "ai/context.md"):
+            self.assertIn(title, outputs[path])
 
     def test_homepage_paragraph_count_does_not_control_exports(self):
         original = renderer.load_yaml("_data/person.yml")

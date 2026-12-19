@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "visibility": "unlisted-public",
   "status": "current",
-  "last_updated": "2026-10-08",
+  "last_updated": "2026-12-18",
   "derived_from": "https://zhejianwang.com/ai/context.json",
   "person": {
     "name": "Zhejian Wang",
@@ -12,7 +12,7 @@
     "public_email": "zhejianw@pku.edu.cn",
     "secondary_public_email": "zhejianw@udel.edu",
     "academic_status": {
-      "title": "Postdoctoral Fellow",
+      "title": "Boya Postdoctoral Fellow",
       "institution": "Peking University",
       "dissertation_defended": true,
       "degree_conferred": true,

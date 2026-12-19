@@ -10,8 +10,8 @@ author_profile: false
 lang: en
 ref: home
 taste_motion: true
-last_updated: 2026-10-08
-excerpt: "Zhejian Wang is a Postdoctoral Fellow at the National School of Development, Peking University. His research in applied microeconomics examines digital regulation, education and human capital, and household economics."
+last_updated: 2026-12-18
+excerpt: "Zhejian Wang is a Boya Postdoctoral Fellow at the National School of Development, Peking University. His research in applied microeconomics examines digital regulation, education and human capital, and household economics."
 ---
 
 {% assign person = site.data.person %}
