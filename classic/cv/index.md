@@ -7,7 +7,7 @@ lang: en
 ref: cv
 canonical_url: /cv/
 last_updated: 2026-12-18
-excerpt: "Curriculum vitae of Zhejian Wang, Postdoctoral Fellow at Peking University."
+excerpt: "Curriculum vitae of Zhejian Wang, Boya Postdoctoral Fellow at Peking University."
 ---
 
 {% assign person = site.data.person %}

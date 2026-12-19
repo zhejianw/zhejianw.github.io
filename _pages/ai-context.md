@@ -9,7 +9,7 @@ visibility: unlisted-public
 noindex: true
 sitemap: false
 status: current
-last_updated: 2026-10-08
+last_updated: 2026-12-18
 ---
 
 {% assign person = site.data.person %}

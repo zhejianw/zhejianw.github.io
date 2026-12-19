@@ -1,6 +1,6 @@
 # Zhejian Wang — Public Academic Website
 
-This repository publishes [zhejianwang.com](https://zhejianwang.com/). Zhejian Wang is a Postdoctoral Fellow at the National School of Development, Peking University, since September 2026. His Ph.D. in Economics was conferred by the University of Delaware on August 18, 2026.
+This repository publishes [zhejianwang.com](https://zhejianwang.com/). Zhejian Wang is a Boya Postdoctoral Fellow at the National School of Development, Peking University. He joined the school in September 2026. His Ph.D. in Economics was conferred by the University of Delaware on August 18, 2026.
 
 ## Content and automated-access boundary
 

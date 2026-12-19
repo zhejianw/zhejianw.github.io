@@ -47,7 +47,7 @@ def validate_page_review_date(relative_path: str, expected: str, mismatches: lis
         mismatches.append(f"{relative_path} last_updated")
 
 
-def validate_sources(person: dict, research: dict, ai: dict, updated: str) -> None:
+def validate_sources(person: dict, research: dict, ai: dict, updated: str, profile_updated: str) -> None:
     config = load_yaml("_config.yml")
     author = config.get("author", {})
     expected = {
@@ -85,15 +85,21 @@ def validate_sources(person: dict, research: dict, ai: dict, updated: str) -> No
         if value not in detail_page:
             mismatches.append(f"paper detail page {field}")
 
+    # A new title changes the profile, not the review dates of unrelated material.
     for page in (
         "_pages/about.md",
-        "_pages/research.md",
+        "classic/index.md",
         "_pages/modern-home.md",
+        "_pages/ai-context.md",
+        "_pages/ai-submission-profile.md",
+    ):
+        validate_page_review_date(page, profile_updated, mismatches)
+
+    for page in (
+        "_pages/research.md",
         "_pages/premarital-property-rights.md",
         "_pages/restricting-video-games-china.md",
         "_pages/teaching.md",
-        "_pages/ai-context.md",
-        "_pages/ai-submission-profile.md",
         "_pages/ai-writing-guidance.md",
         "ai/index.md",
     ):
@@ -131,7 +137,8 @@ def main() -> None:
         str(research["last_reviewed"]),
         str(ai["last_reviewed"]),
     )
-    validate_sources(person, research, ai, updated)
+    profile_updated = max(updated, str(person.get("title_updated", updated)))
+    validate_sources(person, research, ai, updated, profile_updated)
     publications = [research["papers"][key] for key in research["publication_ids"]]
     publication_records = [{
         **{key: paper[key] for key in ("journal", "volume", "article", "year", "doi", "corresponding_author") if key in paper},
@@ -152,7 +159,7 @@ def main() -> None:
         "schema_version": "2.0",
         "visibility": "unlisted-public",
         "status": "current",
-        "last_updated": updated,
+        "last_updated": profile_updated,
         "canonical_source": "https://zhejianwang.com/ai/context.json",
         "identity": {
             "name": person["name"],
@@ -197,7 +204,7 @@ def main() -> None:
         "schema_version": "2.0",
         "visibility": "unlisted-public",
         "status": "current",
-        "last_updated": updated,
+        "last_updated": profile_updated,
         "derived_from": context["canonical_source"],
         "person": {
             "name": person["name"],
@@ -236,7 +243,7 @@ def main() -> None:
     }
 
     context_text = f"""Zhejian Wang - Public AI Context
-Last updated: {updated}
+Last updated: {profile_updated}
 
 Zhejian Wang is a {person['title']} at the {person['college']}, {person['institution']}. {person['degree_status']}
 
@@ -260,11 +267,11 @@ Use only when a human intentionally supplies this exact resource for an immediat
 
     context_markdown = f"""<!-- visibility: unlisted-public -->
 <!-- status: current -->
-<!-- last_updated: {updated} -->
+<!-- last_updated: {profile_updated} -->
 
 # Zhejian Wang - Public AI Context
 
-**Last updated:** {updated}
+**Last updated:** {profile_updated}
 
 {person['name']} is a {person['title']} at the {person['college']}, {person['institution']}. {person['degree_status']}
 
