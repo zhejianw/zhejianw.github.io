@@ -5,7 +5,7 @@ permalink: /cv/
 author_profile: false
 lang: en
 ref: cv
-last_updated: 2026-10-08
+last_updated: 2026-12-18
 excerpt: "Curriculum vitae of Zhejian Wang, Postdoctoral Fellow at Peking University."
 redirect_from:
   - /resume
